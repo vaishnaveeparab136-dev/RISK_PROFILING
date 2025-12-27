@@ -1,0 +1,320 @@
+:root {
+    --primary-color: #2E5BFF;
+    --secondary-color: #4A4E74;
+    --accent-color: #00A86B;
+    --dark-color: #2E384D;
+    --light-color: #F8FAFC;
+    --logo-bg: rgba(255, 255, 255, 0.9);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    line-height: 1.6;
+    padding: 2rem 0;
+}
+
+.calculator-wrapper {
+    min-height: 100vh;
+}
+
+.calculator-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(46, 91, 255, 0.1);
+    box-shadow: 0 4px 12px rgba(46, 91, 255, 0.08);
+}
+
+.calculator-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 1.75rem;
+    text-align: center;
+    position: relative;
+}
+
+.logo {
+    height: 80px;
+    width: auto;
+    max-width: 200px;
+    display: block;
+    margin: 0 auto 1rem auto;
+    padding: 12px;
+    background-color: var(--logo-bg);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    object-fit: contain;
+    transition: all 0.3s ease;
+}
+
+.calculator-body {
+    padding: 2rem;
+}
+
+
+.questionnaire {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    margin-bottom: 2rem;
+    border: 1px solid rgba(46, 91, 255, 0.1);
+}
+
+.question {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(46, 91, 255, 0.1);
+}
+
+.question:last-of-type {
+    border-bottom: none;
+}
+
+.question-text {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: var(--dark-color);
+}
+
+.options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.option {
+    display: flex;
+    align-items: flex-start;
+    padding: 1rem;
+    border: 1px solid #E0E6ED;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: white;
+}
+
+.option:hover {
+    background-color: rgba(46, 91, 255, 0.05);
+    border-color: var(--primary-color);
+}
+
+.option.selected {
+    background-color: rgba(46, 91, 255, 0.1);
+    border-color: var(--primary-color);
+}
+
+.option input {
+    margin-right: 0.75rem;
+    margin-top: 0.2rem;
+}
+
+.option label {
+    cursor: pointer;
+    flex: 1;
+    color: var(--dark-color);
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+    gap: 1rem;
+}
+
+button {
+    padding: 0.85rem 1.5rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    flex: 1;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(46, 91, 255, 0.2);
+    background: var(--secondary-color);
+}
+
+button#reset-btn {
+    background-color: #95a5a6;
+}
+
+button#reset-btn:hover {
+    background-color: #7f8c8d;
+}
+
+.results {
+    display: none;
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    margin-bottom: 2rem;
+    border: 1px solid rgba(46, 91, 255, 0.1);
+}
+
+.score-display {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.score-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.profile-category {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    border-radius: 8px;
+    background-color: rgba(46, 91, 255, 0.05);
+    border-left: 4px solid var(--accent-color);
+}
+
+.category-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.investor-type {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(46, 91, 255, 0.1);
+}
+
+.results-table th, .results-table td {
+    padding: 1rem;
+    text-align: center;
+    border: 1px solid rgba(46, 91, 255, 0.1);
+}
+
+.results-table th {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+}
+
+.results-table tr:nth-child(even) {
+    background-color: rgba(248, 250, 252, 0.7);
+}
+
+.results-table tr.highlight {
+    background-color: rgba(0, 168, 107, 0.1);
+    font-weight: bold;
+}
+
+.recommendation {
+    padding: 1.5rem;
+    background-color: rgba(0, 168, 107, 0.08);
+    border-left: 4px solid var(--accent-color);
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.recommendation h3 {
+    margin-bottom: 1rem;
+    color: var(--dark-color);
+    display: flex;
+    align-items: center;
+}
+
+.recommendation h3 i {
+    color: var(--accent-color);
+    margin-right: 0.5rem;
+}
+
+.recommendation ul {
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.recommendation li {
+    margin-bottom: 0.5rem;
+    color: var(--dark-color);
+}
+
+.progress-bar {
+    height: 10px;
+    background-color: rgba(46, 91, 255, 0.1);
+    border-radius: 5px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background-color: var(--primary-color);
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+@media (max-width: 992px) {
+    .options {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .buttons {
+        flex-direction: column;
+    }
+    
+    .results-table {
+        font-size: 0.85rem;
+    }
+    
+    .results-table th, .results-table td {
+        padding: 0.75rem 0.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    body {
+        padding: 1rem 0.5rem;
+    }
+    
+    .calculator-body {
+        padding: 1.25rem;
+    }
+    
+    .score-value {
+        font-size: 2rem;
+    }
+    
+    button {
+        padding: 0.75rem;
+    }
+    
+    .results {
+        padding: 1.25rem;
+    }
+}
